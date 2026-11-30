@@ -1,6 +1,6 @@
 ---
 title: Product page
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # Product page
@@ -260,9 +260,13 @@ The Add to bag button, and, when your shop offers them, the express checkout but
 | **Note under the buttons** | One short line, such as a returns window or a delivery promise. Leave empty for none. |
 {: .settings}
 
+With **Show pre-order** on (Theme settings › [Pre-order](theme-settings.md#pre-order)), the button reads "Pre-order" for an option Shopify sells at zero stock, and a "Ships on" line from your chosen metafield shows under the buttons. Both follow the option the shopper picks. Nothing else about buying changes.
+
 A product that can only be bought with a subscription (its plan is required) needs the subscription app's block on its product page, because that block lets the shopper pick the plan. Add it in the Product section under *Add block > Apps*. Without it, the product's own page shows a grayed "Unavailable" button and no express buttons. Anywhere else (such as the Product section on the home page, which cannot hold an app block) the button becomes a "Choose options" link to the product page. Products that can also be bought once are not affected.
 
 The block also holds the sold out button. A sold out option shows a "Sold out" button that cannot be pressed, and no express checkout buttons. To show an inquiry button instead, turn it on in Theme settings, under **Product page**, and set its wording and link under **Product cards**: see [Theme settings](theme-settings.md#product-page). It stays hidden until a link is set.
+
+Two other theme settings, under **Price display**, can take the price and the buy button away: **Show prices only to signed-in shoppers** (a shopper who is not signed in sees a "Sign in to see prices" link and a Sign in button) and **Tag for Ask for price** (a tagged product shows "Ask for price" and the inquiry button). The saving flag, the instalments banner, the tax note, the express checkout buttons, the volume prices under the quantity box and the Long read buy bar go with the price, and the "Goes well with" rows show the same words and the same link in place of their prices and Add to bag. See [Theme settings](theme-settings.md#price-display).
 
 ### Store pickup
 
@@ -449,15 +453,18 @@ A preview panel that opens over the page when a shopper selects a product card, 
 {: .lede}
 
 - Home page: Featured products › **Open a preview panel on click**
+- Collection, search and Related products: Theme settings › Product cards › **Open a quick view from product cards**
 - 1 look
 - No blocks
 {: .facts}
 
 ### Looks
 
-{% include looks.html folder="product" file="quick-view" name="Quick view" looks="Standard" plain="true" about="A panel open over the page with the product's large picture and thumbnails, its name, price, a short description and a View product link." %}
+{% include looks.html folder="product" file="quick-view" name="Quick view" looks="Standard" plain="true" about="A panel open over the page with the product's large picture and thumbnails, its name, price, a short description, its options, a quantity, an Add to bag button and a View product link." %}
 
-The panel shows the product's pictures (and any videos and 3D models, played only when a shopper presses them), its type, name and price, the first forty words of its description, and a "View product" link to the full page. It has no option picker and no Add to bag button, because it could not add a chosen option; shoppers go to the product page to buy.
+The panel shows the product's pictures (and any videos and 3D models, played only when a shopper presses them), its type, name and price, the first forty words of its description, its options, a quantity and an "Add to bag" button, and a "View product" link to the full page. Choosing an option moves to the matching variant: the price, any sale price, the price per unit and the sold out wording follow it, an option that cannot be had with the other choices is crossed out (still pickable, so every variant in stock can be reached), and the variant's own picture shows when it has one. A sold out variant shows a disabled **Sold out** button, and a variant sold at zero stock reads "Pre-order" when **Show pre-order** is on (Theme settings › Pre-order). The add happens in the background and the bag count in the header follows; if Shopify refuses it (not enough stock, for example) its own message shows under the button. Where the shop shows prices with tax included, the panel says so.
+
+The panel shows only the link, with no options or button, for a product with more than 250 variants, a product sold only as a subscription and a product with a minimum or step quantity above 1: those need the product page, which states the rule.
 
 The panel is built the first time a shopper opens it, not with the page, so a home page with many products stays light. If it cannot load, the card simply goes to the product page. From the keyboard, focus starts on the Close button and the page behind stays still while the panel is open.
 
@@ -468,13 +475,16 @@ The panel is built the first time a shopper opens it, not with the page, so a ho
 3. Turn **Open a preview panel on click** on or off.
 4. Select *Save*.
 
+To open it from the collection, search and Related products cards too, open *Theme settings > Product cards* and turn on **Open a quick view from product cards**.
+
 ### Settings
 
-The quick view is controlled by one setting of the **Featured products** section.
+The quick view is controlled by one setting of the **Featured products** section and one theme setting.
 
 | Setting | What it changes |
 | --- | --- |
-| **Open a preview panel on click** | Clicking a product opens its picture, price and description over the page. With this off, and wherever the panel cannot run, clicking goes straight to the product. |
+| **Open a preview panel on click** | Clicking a product opens its picture, price, description, options and Add to bag over the page. With this off, and wherever the panel cannot run, clicking goes straight to the product. |
+| **Open a quick view from product cards** | In *Theme settings > Product cards*. Adds a round Quick view button on the picture of every card on the collection and search pages (a **Quick view** link under the words on the Index look), and makes the picture on Related products open the panel. Off by default. |
 | **Show product type** | Shows the product's type, the small line under the name, on each product and in the panel. A product with no type set shows nothing. |
 | **Show price** | Shows the price on each product and in the panel. |
 {: .settings}
@@ -485,9 +495,7 @@ This feature has no blocks.
 
 ### Tips and limits
 
-> *Only Featured products has it.* The collection page, the search page and the Related products grid always go straight to the product.
-
-> *Turn it off for products with many options.* A shopper cannot pick a size in the panel, so for products where the choice matters most, going straight to the product page saves a step.
+> *Featured products has its own switch.* The collection page, the search page and the Related products grid open the panel only when **Open a quick view from product cards** is on in Theme settings; with it off they go straight to the product.
 
 > *The panel closes with Escape.* It also has a close button, and the shopper is returned to where they were.
 

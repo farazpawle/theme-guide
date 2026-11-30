@@ -1,6 +1,6 @@
 ---
 title: Theme settings
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Theme settings
@@ -8,7 +8,7 @@ updated: 2026-11-27
 Settings that apply to your whole shop: logo, colors, fonts, product cards, search and more. Change one here and every page follows.
 {: .lede}
 
-- 17 groups
+- 18 groups
 - Open them from the gear icon in the theme editor
 - Applies to every page
 {: .facts}
@@ -41,9 +41,13 @@ A section's own settings come first: when a section has its own **Color scheme**
 | [Colors](#colors) | Color schemes, input corners and light/dark mode |
 | [Content containers](#content-containers) | Border, corners and shadow of panels |
 | [Currency format](#currency-format) | Currency code and the country selector |
+| [Filters](#filters) | Whether the page jumps back up after a filter is chosen |
+| [More results](#more-results) | Numbered pages, a Load more button or endless scrolling on collection and search pages |
 | [Footer](#footer) | The footer logo |
 | [Header](#header) | Sticky header and the mega menu |
 | [Layout](#layout) | Page width, side margin and space between sections |
+| [Pre-order](#pre-order) | A Pre-order label and button for items that sell past zero stock, and an optional Ships on line |
+| [Price display](#price-display) | Hiding prices from shoppers who are not signed in, and "Ask for price" for tagged products |
 | [Product cards](#product-cards) | The card used wherever products are listed, and the sale badge |
 | [Product page](#product-page) | Reviews and the sold out inquiry button |
 | [Search](#search) | Search as you type, popular searches and search behavior |
@@ -246,6 +250,26 @@ For example, $1.00 USD rather than $1.00.
 | **Show country/region selector** | Lets a shopper choose the country they buy from, which sets their currency. It appears only when your store sells to more than one country, set in *Settings > Markets* in your Shopify admin. A language selector appears by itself when your store offers more than one language. |
 {: .settings}
 
+## Filters
+
+How the collection and search pages behave when a shopper changes a filter.
+
+| Setting | What it changes |
+| --- | --- |
+| **Jump to the top of the results after a filter** | Off (the starting choice) keeps the page where it is when a shopper chooses, removes or clears a filter. On scrolls back up to the start of the results each time, so a shopper who chose a filter low on a long page sees the new products at once. Shoppers whose device asks for less motion get an instant jump instead of a glide. Changing the sort never jumps. |
+{: .settings}
+
+## More results
+
+How the collection and search pages show the next products when a list is longer than one page.
+
+| Setting | What it changes |
+| --- | --- |
+| **Show more results with** | **Numbered pages** (the starting choice) shows Previous, the page numbers and Next under the list. **Load more button** adds a *Load more* button and a line such as *Showing 24 of 120*; each press adds the next page of products to the end of the list. **Endless scrolling** adds the next page by itself as the shopper nears the end of the list (the button stays as a fallback). Filters and sorting work the same in all three, and a new filter or sort starts the list again from its first page. Promotion tiles are shown on the first page only with the button and with endless scrolling, so a tile does not repeat on every page added. After the shopper opens a product, the Back button returns to the page of results that product was on. A shopper with scripts blocked, and a link to page 3, always get numbered pages. With endless scrolling the footer stays out of reach until every result has loaded, so prefer the button for long lists. |
+{: .settings}
+
+{% include looks.html folder="collection" file="load-more" name="Load more button" looks="Standard" plain="true" about="the Load more button and the line Showing 12 of 2063 under the products, Dealt cards look." %}
+
 ## Footer
 
 | Setting | What it changes |
@@ -260,10 +284,18 @@ The footer styles are covered in [Footers](footers.md).
 | Setting | What it changes |
 | --- | --- |
 | **Keep the header on screen** | The bar stays at the top of the screen as the page scrolls. The announcement bar scrolls away with the page. In the **Sidecar** header on computers, the menu column always stays on screen. |
+| **Show a floating search button on phones** | Off by default. Adds a round search button in the lower left corner of the screen on phones (500px and under). A tap opens the header's own search. It suits the headers that keep search inside the menu on phones (**Aurora glow**, **Floating capsule**, **Nebula float** and **Sidecar**); **Centered stack** already has search in its bottom bar, so it shows no button. The button moves up out of the way of the buy bar, the checkout bar, the filter bar and the cookie banner. |
 | **Show the horizontal mega menu** | A menu item with two levels below it opens as columns instead of a single list. Works only with the **Centered stack** header; the other headers show sub-items their own way. For example, **Aurora glow** opens every item as a full-width sheet with pictures, and **Nebula float** walks its menu one level at a time. |
 {: .settings}
 
 The header's style is chosen by the header section itself: see [Headers](headers.md).
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/settings/editor-results-and-header-desktop-light.webp' | relative_url }}" alt="The Filters group (Jump to the top of the results after a filter), the More results group (Show more results with Load more button) and the Header group (Keep the header on screen, mega menu and the floating search button) in the theme editor" width="240" height="626" loading="lazy">
+    <figcaption>Filters, More results and Header in the editor</figcaption>
+  </figure>
+</div>
 
 ## Layout
 
@@ -273,6 +305,43 @@ The header's style is chosen by the header section itself: see [Headers](headers
 | **Page width** | The widest the content gets on large screens, from 1000 to 1600 px. |
 | **Space between sections** | A gap between one section and the next in the main part of a page, from 0 to 100 px. Zero leaves them touching, so they separate by their own backgrounds. |
 {: .settings}
+
+## Pre-order
+
+Marks an item as a pre-order when Shopify already lets it sell at zero stock. You set that on the product itself: turn on stock tracking, leave the quantity at zero and tick *Continue selling when out of stock*. Nothing is invented: no dates, countdowns or stock numbers. The item is added and paid for exactly as before; only the words change.
+
+| Setting | What it changes |
+| --- | --- |
+| **Show pre-order** | Off by default. When on, an item that sells at zero tracked stock shows a "Pre-order" label (in the same pill as a Sale label, taking its place) on every product card, including search, and in the search pop-up when **Show Sale and Sold out labels** is on. On the product page and in the quick view, the buy button reads "Pre-order" for that option and goes back to "Add to bag" when the shopper picks an option that is in stock. A sold out option still reads "Sold out". An item that is not tracked counts as in stock, never as a pre-order. A card shows the label for the option the page opens on. |
+| **Ships-on metafield** | Optional. Type the namespace and key of a product metafield that holds the ship date, for example `custom.ships_on`. A date or text metafield then shows as "Ships on ..." under the buy buttons, only for a pre-order option and only when the product has a value. A date prints in your store's date format. Leave empty for no line. |
+{: .settings}
+
+{% include looks.html folder="settings" file="pre-order-card" name="Pre-order label on a product card" looks="Standard" plain="true" about="a product card with the Pre-order label in the pill on its picture." %}
+
+{% include looks.html folder="product" file="pre-order" name="Pre-order buy button" looks="Standard" plain="true" about="the product page buy area with the buy button reading Pre-order." %}
+
+> *The stock line.* In the **Stock level** block of the product page, a pre-order option says "Pre-order" instead of "In stock", and follows the option the shopper picks.
+
+## Price display
+
+Two optional ways to hide a price. Both are off until you turn them on, and both only change what is shown. They do not lock anything: the price is still in the page's data and at checkout, so use them for a quote-on-request or trade-account style of shop, not for secrecy.
+
+| Setting | What it changes |
+| --- | --- |
+| **Show prices only to signed-in shoppers** | A shopper who is not signed in sees "Sign in to see prices", a link to the sign-in page, in place of the price and the Add to bag button. This happens on product cards, the search suggestions, the quick view, the product page (including its "Goes well with" rows and volume prices), Lineup cards and a testimonial's product. A signed-in shopper sees everything as usual. It does nothing when your store has customer accounts turned off, so nobody is sent to a page that does not exist. |
+| **Tag for Ask for price** | Type one product tag, for example `ask-price`. Every product with that tag shows "Ask for price" and the inquiry button in place of its price and Add to bag, for every shopper, signed in or not. It needs an **Inquiry button link** (Product cards, under Sold out). Leave it empty to turn it off. When both settings apply to one product, the tag wins. |
+{: .settings}
+
+{% include looks.html folder="settings" file="price-display" name="Price display" looks="Standard" plain="true" about="cards that read Ask for price with an Inquire now button, and a card that reads Sign in to see prices." %}
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/settings/editor-pre-order-price-display-desktop-light.webp' | relative_url }}" alt="The Pre-order group (Show pre-order and Ships-on metafield) above the Price display group (Show prices only to signed-in shoppers and Tag for Ask for price) in the theme editor" width="240" height="508" loading="lazy">
+    <figcaption>Pre-order and Price display in the editor</figcaption>
+  </figure>
+</div>
+
+> *Wording and matching.* The button's words come from **Inquiry button label** in Product cards. The tag is matched whole and ignores capital letters, so `ask-price` does not match `ask-price-2`.
 
 ## Product cards
 
@@ -368,6 +437,55 @@ A badge on product cards that are reduced from their compare-at price. It shows 
 | **Minimum discount** | Hides the badge below this percentage. Zero shows it on every reduced product. The percentage is rounded down, so a badge never overstates a saving. |
 {: .settings}
 
+### Extra product card details
+
+Extra lines for the product cards on the collection and search pages, and for the cards of **Featured products** and **Related products**. Every one is off until you turn it on, and each shows only what is true for that product: nothing is invented, and a product with nothing to show gets no line. With any of them on, each line has a row of its own, so the picture, name, price and button of cards side by side stay level.
+
+| Setting | What it changes |
+| --- | --- |
+| **Show the SKU** | Shows the SKU of the card's first available variant under the product name. A product with no SKU shows nothing. |
+| **Show the star rating** | Shows stars and the review count from the rating a review app saves on each product, the same fields the product page's **Rating** block reads. A product with no reviews shows nothing. |
+| **Show stock** | Shows "In stock" from Shopify's real availability. It never shows on a sold out product, and a product sold past zero stock ("continue selling") with nothing on the shelf shows nothing. |
+| **Low stock level** | With **Show stock** on, shows "Only 3 left" when the real count is this number or less. It needs stock tracking on every available option of the product; zero never shows a count. |
+| **Show the product label** | Shows your own label on the picture, under any sale or sold out badge, for products that carry the tag set in **Label tag prefix**. |
+| **Label tag prefix** | A product tag that starts with this text becomes the label: with `label:` the tag `label:New` shows New. If a product has several, the first one shows. |
+| **Short description** | Options: **Off**, **Product description** or **A product metafield**. Shows a short line of text under the name. The name itself is never cut. |
+| **Description metafield** | The namespace and key of the metafield, for example `custom.summary`. Used only when **Short description** is **A product metafield**. |
+| **Description lines** | Options: **1 line** or **2 lines**. A longer text ends where the lines run out. |
+{: .settings}
+
+{% include looks.html folder="collection" file="card-details" name="Extra product card lines" looks="Standard" plain="true" about="cards with a label on the picture, a SKU, a short description, the price and a stock line." %}
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/settings/editor-card-extras-desktop-light.webp' | relative_url }}" alt="The Extra product card details part of the Product cards group in the theme editor: Show the SKU, star rating, stock with Low stock level, product label with Label tag prefix, Short description with Description lines, color swatches and quick view" width="240" height="1248" loading="lazy">
+    <figcaption>Extra product card details in the editor; Low stock level, Label tag prefix and Description lines appear only when their switch is on</figcaption>
+  </figure>
+</div>
+
+### Color swatches
+
+Round color dots under the price of each product that comes in two or more colors, so a shopper can see the colors without opening the product. Off by default, so your cards look as they do today.
+
+Choosing a dot changes the card's picture to that color's picture, and the card's links (picture, name, quick view and buy button) to that color's page. A shopper whose browser blocks scripts taps a dot and goes straight to that color's page. The dots show as many as fit the card's width, then a "+3" that opens the product. A color that is sold out is faded with a stroke through it.
+
+Each dot takes its color from the swatch you set for that option value in your admin (a color or a small picture). With no swatch set it shows the color's own product picture when the product has one, or the first letter of its name.
+
+| Setting | What it changes |
+| --- | --- |
+| **Show color swatches** | Turns the dots on or off. They show on the collection and search pages (all five looks) and on the cards of **Featured products** and **Related products**. A product with fewer than two colors shows none. |
+| **Color option names** | The product option names that count as a color, separated by commas. It starts with both spellings of the word, so a product option named either way counts; add any other name your products use, for example `Couleur`. Capitals do not matter. |
+{: .settings}
+
+{% include looks.html folder="settings" file="card-swatches" name="Color swatches" looks="Standard" plain="true" about="round color dots under the price of a card; a crossed-out dot is a color that is sold out." %}
+
+### Quick view
+
+| Setting | What it changes |
+| --- | --- |
+| **Open a quick view from product cards** | Adds a round Quick view button on the picture of every card on the collection and search pages (a **Quick view** link under the words on the Index look), and makes the picture on Related products open the panel. The panel shows the pictures, price, options, quantity and an "Add to bag" button. Off by default. **Featured products** has its own switch in the section. |
+{: .settings}
+
 ### Sold out
 
 | Setting | What it changes |
@@ -399,10 +517,44 @@ A badge on product cards that are reduced from their compare-at price. It shows 
 
 | Setting | What it changes |
 | --- | --- |
-| **Suggest results as the shopper types** | Shows matching results in a drop-down while the shopper types, in every search box in the theme. The three settings below do nothing while this is off. |
+| **Suggest results as the shopper types** | Shows matching results in a drop-down while the shopper types, in every search box in the theme. The settings below do nothing while this is off. |
 | **Show price** | Adds the price to each product suggestion. |
 | **Show SKU** | Adds the SKU to each product suggestion. |
 | **Show vendor** | Adds the maker's name to each product suggestion. |
+| **Show a one-line description** | Adds one line of the product's description under its name. A longer description ends in "...". Off by default. |
+| **Show collection pictures** | Adds a small picture to each collection suggestion: the collection's own picture, or its first product's picture when it has none. Collections appear only when **Search across** is set to **Everything**. Off by default. |
+| **Show suggested search words** | Adds a short list of suggested words, such as "gift card", above the results. Each is a link that runs that search. Shopify builds the words from your products and from what shoppers search for, so a new store may see few. Off by default. |
+{: .settings}
+
+### More in the pop-up
+
+| Setting | What it changes |
+| --- | --- |
+| **Show recent searches** | When a shopper taps the empty search box, shows their last five searches as links, with a Clear button. The searches are kept only in that shopper's own browser and are never sent to your store. If the browser blocks storage, the box simply works as before. Off by default. |
+| **Show Add to bag** | Adds an Add to bag button under each product in the drop-down; the bag count in the header updates and the drop-down stays open. A product with options, a subscription or a minimum quantity shows a link to its page instead, and a sold out product shows no button. With the keyboard, Tab and Shift+Tab walk the products and their buttons, the down and up arrows move between products, and Escape goes back to the box. With this on, the drop-down is an ordinary list of links and buttons for screen readers. Off by default. |
+| **Show Sale and Sold out labels** | Shows the same Sale, Sold out and Pre-order labels as the product cards, by the same rule and from the same **Sale badge** settings. Off by default. |
+{: .settings}
+
+{% include looks.html folder="headers" file="search-suggestions-more" name="Search suggestions with the extra rows" looks="Standard" plain="true" about="the search pop-up with Add to bag buttons, Sold out labels and stock lines under each product." %}
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/settings/editor-search-pop-up-desktop-light.webp' | relative_url }}" alt="The Search group in the theme editor: Search as you type with price, SKU, vendor, description, collection pictures and suggested words, then More in the pop-up with recent searches, Add to bag and Sale and Sold out labels, then the amount and order of the suggestions" width="240" height="1248" loading="lazy">
+    <figcaption>The Search group with the pop-up rows turned on</figcaption>
+  </figure>
+</div>
+
+The star rating, stock line and product label of each product also show in the drop-down when you turn them on under **Product cards**, **Extra product card details**.
+
+### Amount and order of the suggestions
+
+| Setting | What it changes |
+| --- | --- |
+| **Maximum number of results** | The drop-down never shows more results than this, from 1 to 40, even when the numbers below allow more. The default is 6, the size it has always had. Suggested words are not counted. |
+| **Number of products** | How many products the drop-down lists, from 1 to 10. The default is 4. |
+| **Number of collections** | How many collections it lists, from 0 to 10. The default is 3, and 0 hides them. Collections appear only when **Search across** is set to **Everything**. |
+| **Number of pages** | How many pages it lists, from 0 to 10. The default is 3, and 0 hides them. Pages appear only when **Search across** is set to **Everything**. Blog posts always show up to three. |
+| **Order of the parts** | The order of the lists in the drop-down. Options: **Suggested words, products, collections, pages** (the default), **Suggested words, collections, pages, products**, **Products, collections, pages, suggested words** and **Collections, pages, products, suggested words**. Blog posts always follow pages. |
 {: .settings}
 
 ### Search behavior

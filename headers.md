@@ -1,6 +1,6 @@
 ---
 title: Headers and the announcement bar
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Headers and the announcement bar
@@ -46,12 +46,22 @@ Your logo, its width and the keep-on-screen option are not on the header. They a
 
 - **Logo** and **Logo width** are under **Brand**. With no logo, the header shows your store name as text.
 - **Keep the header on screen** is under **Header**. The bar stays at the top as the page scrolls; the announcement bar scrolls away.
+- **Show a floating search button on phones** is under **Header** too. It is off by default.
 
 Settings you type into one header are not carried over to the next, so write down anything you want to keep before you swap.
 
 > *Every style has the same basics.* Each one has a **Color scheme**, a **Main menu** and a **Customer account menu**, and each shows the light and dark mode switch (when it is on) and the account icon (when your store has customer accounts).
 
 > *Phones fold the menu.* On a phone every style puts the menu behind a button. Four styles then show a bar with your store name, the account icon and the cart, and search is the first row of the opened menu. **Centered stack** has no bar on a phone: your store name sits alone at the top and the menu, search, account and cart are in a bar at the foot of the screen. On a tablet, **Nebula float** keeps its *Browse* button, which opens its picture panel.
+
+> *A search button that stays in reach.* With **Show a floating search button on phones** on, a round button sits in the lower left corner of the screen on phones. A tap opens the header's own search, so a shopper does not have to open the menu first. It moves up out of the way of the buy bar, the checkout bar, the filter bar and the cookie banner, and it steps aside while a menu or the search is open. **Centered stack** shows no button, because its bottom bar already holds search.
+
+<div class="pair">
+  <figure class="shot shot--phone">
+    <img src="{{ '/assets/images/headers/floating-search-phone-light.webp' | relative_url }}" alt="The home page on a phone with a round search button in the lower left corner" width="375" height="812" loading="lazy">
+    <figcaption>The floating search button on a phone</figcaption>
+  </figure>
+</div>
 
 ## Aurora glow
 
@@ -537,7 +547,7 @@ The drop-down under the header's search box. Before anyone types it shows your p
 
 1. In your Shopify admin, open *Online Store > Themes*, then select *Edit theme* next to {{ site.theme_name }}.
 2. In the left bar, select the gear icon (*Theme settings*).
-3. Select **Search**. The suggestions are under *Search as you type* and *Search behavior*.
+3. Select **Search**. The suggestions are under *Search as you type*, *Amount and order of the suggestions* and *Search behavior*.
 4. Change the settings, then select *Save*.
 
 ### Settings
@@ -546,10 +556,35 @@ The drop-down under the header's search box. Before anyone types it shows your p
 
 | Setting | What it changes |
 | --- | --- |
-| **Suggest results as the shopper types** | Shows matching results in a drop-down while the shopper types, in every search box in the theme. The three settings below do nothing while this is off. |
+| **Suggest results as the shopper types** | Shows matching results in a drop-down while the shopper types, in every search box in the theme. The settings below do nothing while this is off. |
 | **Show price** | Adds the price to each product suggestion. |
 | **Show SKU** | Adds the SKU to each product suggestion. |
 | **Show vendor** | Adds the maker's name to each product suggestion. |
+| **Show a one-line description** | Adds one line of the product's description under its name. A longer description ends in "...". Off by default. |
+| **Show collection pictures** | Adds a small picture to each collection suggestion: the collection's own picture, or its first product's picture when it has none. Collections appear only when **Search across** is set to **Everything**. Off by default. |
+| **Show suggested search words** | Adds a short list of suggested words, such as "gift card", above the results. Each is a link that runs that search. Shopify builds the words from your products and from what shoppers search for, so a new store may see few. Off by default. |
+{: .settings}
+
+#### More in the pop-up
+
+| Setting | What it changes |
+| --- | --- |
+| **Show recent searches** | When a shopper taps the empty search box, shows their last five searches as links, with a Clear button. The searches are kept only in that shopper's own browser and are never sent to your store. If the browser blocks storage, the box simply works as before. Off by default. |
+| **Show Add to bag** | Adds an Add to bag button under each product in the drop-down; the bag count in the header updates and the drop-down stays open. A product with options, a subscription or a minimum quantity shows a link to its page instead, and a sold out product shows no button. With the keyboard, Tab and Shift+Tab walk the products and their buttons, the down and up arrows move between products, and Escape goes back to the box. With this on, the drop-down is an ordinary list of links and buttons for screen readers. Off by default. |
+| **Show Sale and Sold out labels** | Shows the same Sale and Sold out labels as the product cards, by the same rule and from the same **Sale badge** settings. Off by default. |
+{: .settings}
+
+The star rating, stock line and product label of each product also show in the drop-down when you turn them on under **Product cards**, **Extra product card details**.
+
+#### Amount and order of the suggestions
+
+| Setting | What it changes |
+| --- | --- |
+| **Maximum number of results** | The drop-down never shows more results than this, from 1 to 40, even when the numbers below allow more. The default is 6, the size it has always had. Suggested words are not counted. |
+| **Number of products** | How many products the drop-down lists, from 1 to 10. The default is 4. |
+| **Number of collections** | How many collections it lists, from 0 to 10. The default is 3, and 0 hides them. Collections appear only when **Search across** is set to **Everything**. |
+| **Number of pages** | How many pages it lists, from 0 to 10. The default is 3, and 0 hides them. Pages appear only when **Search across** is set to **Everything**. Blog posts always show up to three. |
+| **Order of the parts** | The order of the lists in the drop-down. Options: **Suggested words, products, collections, pages** (the default), **Suggested words, collections, pages, products**, **Products, collections, pages, suggested words** and **Collections, pages, products, suggested words**. Blog posts always follow pages. |
 {: .settings}
 
 #### Search behavior
@@ -565,6 +600,8 @@ The drop-down under the header's search box. Before anyone types it shows your p
 This feature has no blocks. It is the same drop-down for every header.
 
 ### Tips and limits
+
+> *Hidden prices follow.* When **Show prices only to signed-in shoppers** or **Tag for Ask for price** (Theme settings › Price display) applies to a product, its row shows "Sign in to see prices" or "Ask for price" in place of the price. When **Show Add to bag** is on for the suggestions, a small Sign in or inquiry button sits where Add to bag would be; with it off, the row carries the words alone. See [Price display](theme-settings.md#price-display).
 
 > *One setting for every header.* You turn suggestions on or off once here. Each header has its own **Show search** (Nebula float always shows its search), and Aurora glow, Centered stack and Nebula float have a **Search box** setting (Floating capsule a **Search card** setting) that picks its look.
 

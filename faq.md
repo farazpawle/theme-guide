@@ -1,6 +1,6 @@
 ---
 title: Frequently asked questions
-updated: 2026-10-28
+updated: 2026-11-30
 ---
 
 # Frequently asked questions
@@ -92,8 +92,12 @@ Shopify Email or another email app.
 
 ## Can product cards show star ratings or swatches?
 
-No. Ratings and swatches show on the product page, and color swatches
-also show in filters.
+Yes, both are off until you turn them on in Theme settings under Product
+cards. Turn on **Show the star rating** (see [Extra product card
+details](theme-settings.md#extra-product-card-details)) for stars from a
+reviews app, and **Show color swatches** (see [Color
+swatches](theme-settings.md#color-swatches)) for round color dots that change
+the card's picture and link.
 
 ## Does the theme work with apps?
 

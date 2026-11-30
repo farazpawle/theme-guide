@@ -1,6 +1,6 @@
 ---
 title: Collection, search and cart pages
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Collection, search and cart pages
@@ -50,7 +50,7 @@ One collection's products, with its name, picture and description, filters and s
 
 - Page selector › Collections › Default collection
 - 5 looks
-- No blocks
+- 1 block type: Promotion tile
 {: .facts}
 
 ### Looks
@@ -74,7 +74,7 @@ Open the editor as in [Opening a page template in the editor](#opening-a-page-te
 | Setting | What it changes |
 | --- | --- |
 | **Look** | How the page is laid out. Options: **Lookbook**, **Split**, **Mosaic**, **Index**, **Dealt cards**. |
-| **Products per page** | How many products show before the page links, from 8 to 48. |
+| **Products per page** | How many products show before the page links (or before the *Load more* button), from 8 to 48. |
 | **Picture shape** | Shapes the product pictures. Options: **Rectangle**, **Arch**, **Blob**, **Chevron**, **Diamond**, **Parallelogram**, **Circle**. Not shown for **Index**, which keeps plain pictures. |
 | **Show vendor** | Shows the maker's name on each product. |
 | **Scroll animation** | Options: **Off for visitors who reduce motion**, **Always animate**. See [Motion](getting-started.md#motion). |
@@ -101,7 +101,36 @@ See [Filters and sorting](#filters-and-sorting) for how the filters themselves a
 
 ### Blocks
 
-This section has no blocks. The products, name, picture and description come from the collection you are looking at.
+The products, name, picture and description come from the collection you are looking at. The only block is a **Promotion tile**: add one to put your own picture, a short text and a button among the products. You can add up to 6.
+
+#### Promotion tile block
+
+One tile in the product grid, with a picture, a heading, a line of text and a button. It is drawn like a product card, in every look, so the rows stay level: its picture is as tall as the product pictures beside it and takes their shape, and in **Index** it is a row of the list without a number. Nothing shows until you add the block.
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/collection/editor-promotion-tile-desktop-light.webp' | relative_url }}" alt="The Collection section in the theme editor with Add Promotion tile under it, and the settings of one Promotion tile: Position, Picture, Heading, Text, Link and Button label" width="241" height="804" loading="lazy">
+    <figcaption>Add a Promotion tile under the Collection section, then fill in its settings</figcaption>
+  </figure>
+</div>
+
+##### Position
+
+| Setting | What it changes |
+| --- | --- |
+| **Show after this many products** | Where the tile sits among the products, from 0 to 48. 0 puts it first. The tile sits at the same spot on every page of results, and a page with fewer products shows it last. Tiles set to the same spot stay in the order you added them. |
+{: .settings}
+
+##### Content
+
+| Setting | What it changes |
+| --- | --- |
+| **Picture** | The tile's picture. It takes the shape of the product pictures, so a portrait picture of 1200 × 1500 px suits most themes. Left empty, the theme's own placeholder shows. |
+| **Heading** | The tile's name, in the same type as a product name. Left empty, no heading shows. |
+| **Text** | A line or two under the heading. Keep it short: a long text makes every card in its row a little taller. |
+| **Link** | Where the picture and the button go. Left empty, the tile is only a picture and words. |
+| **Button label** | The button's words. Shown when **Link** is set. Left empty, the heading is the link instead. |
+{: .settings}
 
 ### Tips and limits
 
@@ -112,6 +141,10 @@ This section has no blocks. The products, name, picture and description come fro
 > *Mosaic's tabs need a filter.* Its product type tabs come from the product type filter in Search & Discovery. With that filter not set up, the tabs are left out and the page still works.
 
 > *Long names are never cut off.* Product names show in full on collection pages.
+
+> *A promotion tile is not a product.* It does not count toward **Products per page**, so a page of 24 products with one tile holds 25 cards. It is left out when the collection is empty or the filters leave nothing. With the theme setting **Show more results with** on *Load more button* or *Endless scrolling*, the tile is shown once, on the first page of results, and not again on the pages added below it.
+
+> *Page links, Load more or endless scrolling.* A single setting, **Show more results with** under *Theme settings > More results* (see [More results](theme-settings.md#more-results)), decides how shoppers reach the next products on the collection and search pages. The page links stay in the page for shoppers whose scripts are blocked.
 
 > *The page buttons stack on a phone.* On a screen 500 px wide or narrower, *Previous page*, the page numbers and *Next page* sit one under the other, in that order, and each is a full-size target. From 501 px wide they share one row. The Search page works the same way.
 
@@ -191,7 +224,7 @@ The results page a shopper reaches after searching, with the same five looks as 
 
 - Page selector › Search
 - 5 looks
-- No blocks
+- 1 block type: Promotion tile
 {: .facts}
 
 ### Looks
@@ -234,7 +267,7 @@ Open the editor as in [Opening a page template in the editor](#opening-a-page-te
 
 ### Blocks
 
-This section has no blocks.
+The same **Promotion tile** block as the collection page: add one to put your own picture, text and button among the results, up to 6. See [Promotion tile block](#promotion-tile-block) for its settings. The tile is left out of the suggested products shown when nothing is found.
 
 ### Tips and limits
 
@@ -271,6 +304,10 @@ Filters (price, availability, product type, vendor, color, size and more) are ch
 Shoppers open the filters with the *Filter* button. On phones they rise in a sheet from the bottom. The price filter has *From* and *To* boxes, and your **Price bands** add quick choices beside them; the band that matches the chosen range is marked as chosen. The choices a shopper has made show as removable pills with a *Clear all* link.
 
 {% include looks.html folder="collection" file="filter-sheet" name="Filter sheet" looks="Standard" plain="true" about="the filter sheet open with the Availability and Price filters and In stock chosen." %}
+
+A filter with more than ten choices, such as a long list of brands or tags, gets a small *Search* box at the top of its list. As a shopper types, the list narrows to the choices that contain the words typed (capital letters and accents do not matter), and a line says when nothing matches. Escape clears the words; Enter does nothing, so it never applies the filter by accident. A choice that is ticked stays ticked while it is hidden by the search. With scripts blocked the box is left out and the full list shows.
+
+By default the page keeps its place when a filter changes. To bring shoppers back to the top of the results each time instead, turn on **Jump to the top of the results after a filter** under *Theme settings > Filters* (see [Filters](theme-settings.md#filters)).
 
 ### Sorting
 
@@ -318,6 +355,8 @@ Open the editor as in [Opening a page template in the editor](#opening-a-page-te
 | **Button shape** | The corners of the Checkout, Update bag and Continue shopping buttons. **Same as theme** (default) follows *Theme settings > Buttons > Button corners*. **Pill**, **Soft** and **Square** set the corners for the cart only. **Original look** keeps them as it was designed, with its own corner, height and lettering. Labels, links and colors are separate settings. |
 | **Scroll animation** | Options: **Off for visitors who reduce motion**, **Always animate**. |
 {: .settings}
+
+{% include looks.html folder="collection" file="filter-search-box" name="Search box inside a long filter list" looks="Standard" plain="true" about="the filter sheet with a Search box above the Brand and Size lists." %}
 
 #### Colors
 
@@ -467,6 +506,9 @@ The full list of settings, in the editor's order, is in [Product cards](theme-se
 | **Hover** | **Hover style**: **Zoom the picture**, **Show the second picture** or **No hover effect**. |
 | **Surface** | **Color scheme**, **Border**, **Corner rounding** and **Shadow** for a framed card. |
 | **Sale badge** | **Show a sale badge**, **Badge style** and **Minimum discount**: see [Sale badge](theme-settings.md#sale-badge). |
+| **Extra product card details** | Off by default: **Show the SKU**, **Show the star rating**, **Show stock**, **Low stock level**, **Show the product label**, **Label tag prefix**, **Short description**, **Description metafield** and **Description lines**: see [Extra product card details](theme-settings.md#extra-product-card-details). They show on collection and search cards, and on Featured products and Related products cards. |
+| **Color swatches** | Off by default: **Show color swatches** and **Color option names**: see [Color swatches](theme-settings.md#color-swatches). Round color dots under the price that change the card's picture and link. |
+| **Quick view** | Off by default: **Open a quick view from product cards**: see [Quick view](theme-settings.md#quick-view). |
 | **Sold out** | **Sold out products**, **Inquiry button label** and **Inquiry button link**. |
 {: .settings}
 
@@ -477,6 +519,8 @@ This group has no blocks.
 ### Tips and limits
 
 > *Collection and search cards differ.* The collection and search pages use their own card layout. They follow **Alignment** (the Index look keeps its own rows), **Picture shape**, **Custom shape from a picture**, **Crop pictures to fill**, **Hover style**, the sale badge and **Sold out products**; **Style** and **Color scheme** apply on the home page, Related products and the empty cart only, and the editor says so under each.
+
+> *Hiding prices.* Two theme settings under **Price display** can replace a card's price and Add to bag: **Show prices only to signed-in shoppers** (shoppers who are not signed in see a "Sign in to see prices" link) and **Tag for Ask for price** (a tagged product shows "Ask for price" and the inquiry button). Both are off by default and only change what is shown. See [Price display](theme-settings.md#price-display).
 
 > *The sale badge is set elsewhere.* The badge on reduced products is under Sale badge in [Product cards](theme-settings.md#sale-badge) in Theme settings.
 
