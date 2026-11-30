@@ -1,6 +1,6 @@
 ---
 title: Collection, search and cart pages
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Collection, search and cart pages
@@ -106,6 +106,8 @@ The products, name, picture and description come from the collection you are loo
 #### Promotion tile block
 
 One tile in the product grid, with a picture, a heading, a line of text and a button. It is drawn like a product card, in every look, so the rows stay level: its picture is as tall as the product pictures beside it and takes their shape, and in **Index** it is a row of the list without a number. Nothing shows until you add the block.
+
+{% include looks.html folder="collection" file="promo-tile" name="Promotion tile" looks="Standard" plain="true" about="a Promotion tile with a picture, a heading, a line of text and a button, placed after the first product on a Split collection page." %}
 
 <div class="pair">
   <figure class="shot shot--desktop">
