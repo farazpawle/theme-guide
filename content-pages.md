@@ -1,6 +1,6 @@
 ---
 title: Content pages
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 # Content pages
@@ -56,9 +56,33 @@ For your about page, policies and any other page you write in *Online Store > Pa
 
 {% include looks.html folder="pages" file="page" name="Page" looks="Folding band,Section drum,Written opening" about="A heading on a full-screen band that tilts away as the text rises over it.|A turning list of the page's headings beside the text, for long pages.|The first paragraph writes itself beside the heading, with an optional picture." %}
 
-- **Folding band**: the heading sits on a full-screen band that tilts away as the text rises over it.
+- **Folding band**: the heading sits on a full-screen band that tilts away as the text rises over it. Add a picture, a subheading and a button if you like; they move with the same scroll.
 - **Section drum**: a turning list of the page's own headings stands beside the text, so a long page can be jumped through.
 - **Written opening**: the page's first paragraph writes itself beside the heading, with an optional picture.
+
+#### A picture in Folding band
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/pages/page-picture-beside-desktop-light.webp' | relative_url }}" alt="A page heading, subheading and button with a picture beside them and the large letter behind it, on a computer" width="1440" height="900" loading="lazy">
+    <figcaption>Beside the heading, computer</figcaption>
+  </figure>
+  <figure class="shot shot--phone">
+    <img src="{{ '/assets/images/pages/page-picture-beside-phone-light.webp' | relative_url }}" alt="A page heading, subheading and button with a picture beside them and the large letter behind it, on a phone" width="375" height="812" loading="lazy">
+    <figcaption>Beside the heading, phone</figcaption>
+  </figure>
+</div>
+
+<div class="pair">
+  <figure class="shot shot--desktop">
+    <img src="{{ '/assets/images/pages/page-picture-behind-desktop-light.webp' | relative_url }}" alt="A page heading, subheading and button in white over a photo that fills the band, on a computer" width="1440" height="900" loading="lazy">
+    <figcaption>Behind the heading, computer</figcaption>
+  </figure>
+  <figure class="shot shot--phone">
+    <img src="{{ '/assets/images/pages/page-picture-behind-phone-light.webp' | relative_url }}" alt="A page heading, subheading and button in white over a photo that fills the band, on a phone" width="375" height="812" loading="lazy">
+    <figcaption>Behind the heading, phone</figcaption>
+  </figure>
+</div>
 
 ### Where to find it
 
@@ -79,7 +103,11 @@ Open the editor as in [Opening a page template in the editor](#opening-a-page-te
 | Setting | What it changes |
 | --- | --- |
 | **Text above heading** | A short line such as Our story. Leave empty for none. |
-| **Picture** | Appears beside the opening paragraph. 4:5 aspect ratio recommended. Only for **Written opening**. |
+| **Picture** | For **Folding band** and **Written opening**. In **Written opening** it appears beside the opening paragraph; 4:5 aspect ratio recommended. |
+| **Picture position** | Shown in **Folding band** once you choose a picture. **Beside the heading** shows the complete picture, such as a product on a clear background; on tablets and phones it stands above the heading. **Behind the heading** fills the band with the photo, cropped around its focal point, with white text on a soft shade. |
+| **Subheading** | A line under the heading. Only for **Folding band**. |
+| **Button label** | The button's words. Only for **Folding band**. The button shows once it has a label and a link. |
+| **Button link** | Where the button goes. Only for **Folding band**. |
 {: .settings}
 
 #### Style
@@ -103,6 +131,8 @@ Open the editor as in [Opening a page template in the editor](#opening-a-page-te
 This section has no blocks. The words come from the page you write in *Online Store > Pages*.
 
 ### Tips and limits
+
+> *A different picture on each page.* Every page that uses a template shares its settings. To give one page its own picture, choose *Create template* in the page selector, set the picture there, then pick that template on the page in *Online Store > Pages*.
 
 > *Section drum needs headings.* The turning list is built from the page's *Heading 2* headings. With fewer than two, the list is left out and the page is a single column. On tablets and phones it becomes a strip under the header. A long heading wraps onto up to four lines in the list, and the strip grows to fit it; a heading longer than that is cut, and shows in full when the shopper hovers over it.
 

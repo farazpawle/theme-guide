@@ -1,6 +1,6 @@
 ---
 title: Home page sections
-updated: 2026-11-28
+updated: 2026-12-16
 ---
 
 # Home page sections
@@ -384,6 +384,7 @@ On a phone, when the shopper lifts their finger the scene glides on to the next 
 | **Text color** | The color of the captions. |
 | **Overlay strength** | Lays the background color over the footage so the text stays readable on pale pictures. 0 removes it. Range 0 to 90%, default 70%. On a bright photograph the theme also adds a soft dark shade behind the "Scroll to explore" line when it would be hard to read; a dark photograph gets none, so it looks as before. |
 | **Transparent background** | Lets the page background show through this section. The footage and its light effects are hidden, so pick a text color that reads on your page background. When it is off, the section follows **Make all sections transparent** in Theme settings. Off by default. |
+| **Hide on phones** | Removes the section on screens up to 500 px wide, so phone shoppers skip it and its video is never downloaded there. Tablets and computers still show it. Off by default. |
 {: .settings}
 
 ### Blocks
@@ -1329,6 +1330,7 @@ One panel in the row.
 
 | Setting | What it changes |
 | --- | --- |
+| **Hide picture** | Removes the panel's picture, and its placeholder, so only the background shows. Off by default. |
 | **Picture** | The panel's picture. |
 | **Picture horizontal position** | Which part of the picture stays in view when it is cropped sideways. 0% shows the left, 100% the right. Range 0 to 100%, default 50%. |
 | **Picture vertical position** | Which part of the picture stays in view when it is cropped top and bottom. 0% shows the top, 100% the bottom. Range 0 to 100%, default 100%. |
@@ -1340,7 +1342,7 @@ One panel in the row.
 | --- | --- |
 | **Background color** | The color of the background. Leave empty to keep the designed backdrop. |
 | **Background gradient** | A gradient behind the panel. It sits on top of the background color. |
-| **Background picture** | A picture that fills the whole panel. It sits on top of the color and the gradient. |
+| **Background picture** | A picture that fills the whole panel. It sits on top of the color and the gradient, and drifts gently with the pointer on a computer, like the panel picture. |
 | **Background picture darkness** | Darkens the background image so the heading stays readable. Has no effect without a background image. Range 0 to 100%, default 40%. On a bright photograph the theme also adds a soft dark shade behind a panel's words when they would be hard to read; a dark photograph gets none, so it looks as before. |
 {: .settings}
 
